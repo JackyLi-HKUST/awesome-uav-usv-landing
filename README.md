@@ -18,6 +18,7 @@ A curated, research-oriented reading list for **unmanned aerial vehicle (UAV) la
 - [Core Papers](#core-papers)
   - [Distributed / Decentralized MPC](#distributed--decentralized-mpc-for-uavusv-landing)
   - [MPC for Harsh Winds & Open Waters](#mpc-for-harsh-winds--open-waters)
+  - [Cooperative Tracking and Assisted Landing](#cooperative-tracking-and-assisted-landing)
   - [Reinforcement Learning (RL) for UAV–USV / Moving-Deck Landing](#reinforcement-learning-rl-for-uavusv--moving-deck-landing)
 - [Simulation, Benchmarks, and Evaluation](#simulation-benchmarks-and-evaluation)
 - [Open Problems](#open-problems)
@@ -103,9 +104,62 @@ Each paper entry is written to be *comparable*, not just a link.
 
 ---
 
+### Cooperative Tracking and Assisted Landing
+
+#### Synchronized Motion-Based UAV–USV Cooperative Autonomous Landing
+- **Link**: https://doi.org/10.3390/jmse10091214
+- **Authors / Venue / Year**: Wenzhan Li, Yuan Ge, Zhihong Guan, Gang Ye — **Journal of Marine Science and Engineering**, **10(9)**, article **1214**, **2022**
+- **Setting**: cooperative landing on a USV whose deck attitude changes with wave motion.
+- **Sensing / State**: vision estimates relative pose from a landing marker.
+- **Method**: a bidirectional LSTM predicts deck attitude, and a PID controller aligns the UAV with the predicted motion during final approach.
+- **Assumptions**: the landing marker remains visible and recent attitude measurements support short-horizon prediction.
+- **Validation**: simulation experiments with deck roll and pitch.
+- **Key idea (1-liner)**: Predict deck attitude so the aircraft can align with the deck at touchdown.
+- **Notes**: A pose synchronization baseline with evidence from simulation.
+- **Tags**: `cooperative-landing`, `vision`, `Bi-LSTM`, `PID`, `waves`
+
+#### NMPC-based UAV-USV cooperative tracking and landing
+- **Link**: https://doi.org/10.1016/j.jfranklin.2023.06.023
+- **Authors / Venue / Year**: Wenzhan Li, Yuan Ge, Zhihong Guan, Hongbo Gao, Haoyu Feng — **Journal of the Franklin Institute**, **360(11)**, pp. **7481–7500**, **2023**
+- **Setting**: tracking and landing on a USV underway with wave-induced heave.
+- **Sensing / State**: uses modeled vehicle states and vessel trajectory information for tracking.
+- **Method**: nonlinear MPC tracks the moving vessel, and a cooperative landing strategy schedules touchdown near the heave crest.
+- **Assumptions**: access to vessel trajectory information and a model of the UAV and USV dynamics.
+- **Validation**: simulation of tracking and landing on a moving USV.
+- **Key idea (1-liner)**: Couple vessel tracking with touchdown timing to reduce vertical impact.
+- **Notes**: A model-based reference for heave-aware landing with evidence from simulation.
+- **Tags**: `NMPC`, `cooperative-landing`, `heave`, `timing`
+
+#### A manipulator-assisted multiple UAV landing system for USV subject to disturbance
+- **Link**: https://doi.org/10.1016/j.oceaneng.2024.117306
+- **Authors / Venue / Year**: Ruoyu Xu, Chongfeng Liu, Zhongzhong Cao, Yuquan Wang, Huihuan Qian — **Ocean Engineering**, **299**, article **117306**, **2024**
+- **Setting**: recovering multiple UAVs onto a USV with limited deck space.
+- **Sensing / State**: the arm tracks a target suspended from the hovering UAV, and an adaptive estimator accounts for disturbances from vessel motion.
+- **Method**: a vessel-mounted manipulator uses robust NMPC to capture the tethered target and place the UAV on deck.
+- **Assumptions**: a mounted manipulator, a compatible tethered capture mechanism, and a UAV that can hover within reach.
+- **Validation**: simulation and indoor tests of the controller, plus field tests of capture and placement on a disturbed USV.
+- **Key idea (1-liner)**: Move the capture task to the vessel to recover UAVs within a smaller deck footprint.
+- **Notes**: A hardware-assisted reference that requires dedicated recovery equipment on both vehicles.
+- **Tags**: `manipulator-assisted`, `NMPC`, `tethered-capture`, `field-tests`
+
+---
+
 ### Reinforcement Learning (RL) for UAV–USV / Moving-Deck Landing
 
 > This section includes **direct ship/USV landing RL** *and* a few **high-quality moving-platform RL baselines** that are commonly reused for deck-landing research.
+
+#### WaveLander: A Generalizable Hierarchical Control Framework for UAV Landing on Wave-Disturbed Platforms via Reinforcement Learning
+- **Link**: [arXiv:2607.01281](https://arxiv.org/abs/2607.01281)
+- **Authors / Venue / Year**: Chun-Kit Li, Iok Long Sit, Ming Fung Siu, Ka Yu Kui, Hin Wang Lin, Pengyu Wang, Ling Shi — **ICARCV 2026** (accepted for oral presentation)
+- **Project**: [WaveLander GitHub repository](https://github.com/JackyLi-HKUST/WaveLander) (code release planned)
+- **Setting**: autonomous landing on a marine platform subject to wave-induced heave, roll, and pitch.
+- **Sensing / State**: relative height and vertical velocity, plus deck tilt and tilt rate. The deployment stack uses an AprilTag for relative pose.
+- **Method**: a learned policy commands vertical velocity, while a conventional flight controller handles stabilization and lateral tracking.
+- **Assumptions**: usable platform-relative state estimates and a flight controller that tracks velocity references.
+- **Validation**: randomized MuJoCo trials, Isaac Sim software-in-the-loop transfer, and a representative real-world deployment test.
+- **Key idea (1-liner)**: Learn when to descend, hold, or retreat while delegating stabilization to the flight controller.
+- **Notes**: Simulation compares touchdown timing against fixed descent. Field evidence comes from one representative test.
+- **Tags**: `RL`, `hierarchical-control`, `touchdown-timing`, `waves`, `AprilTag`, `SITL`
 
 #### Robust Reinforcement Learning Algorithm for Vision-based Ship Landing of UAVs
 - **Link**: https://arxiv.org/abs/2209.08381  
@@ -163,6 +217,18 @@ Each paper entry is written to be *comparable*, not just a link.
   - Strength: good “classic reference” for framing RL landing as a control problem
   - Limitation: not tailored to wave-induced tilt / open-water disturbances
 - **Tags**: `RL`, `moving-platform`, `classic-reference`
+
+#### Lander.AI: Adaptive Landing Behavior Agent for Expertise in 3D Dynamic Platform Landings
+- **Link**: [arXiv:2403.06572](https://arxiv.org/abs/2403.06572)
+- **Authors / Venue / Year**: Robinroy Peter, Lavanya Ratnabala, Demetros Aschu, Aleksey Fedoseev, Dzmitry Tsetserukou — **arXiv preprint**, **2024**
+- **Setting**: landing on a moving platform under airflow disturbances.
+- **Sensing / State**: UAV attitude and velocities, plus pad-relative position and velocity.
+- **Method**: trains a continuous-control policy with Twin Delayed DDPG (TD3) in PyBullet.
+- **Assumptions**: UAV and platform-relative states are available to the policy.
+- **Validation**: simulation and Crazyflie 2.1 flight tests using a robot-arm-mounted pad.
+- **Key idea (1-liner)**: Train in simulation with disturbances and test the learned policy on a physical moving pad.
+- **Notes**: A moving-platform RL reference whose hardware evidence comes from an indoor rig.
+- **Tags**: `RL`, `TD3`, `moving-platform`, `sim2real`, `Crazyflie`
 
 #### Reinforcement Learning based Optimal Guidance for Landing the Variable Skew Quad Plane on a Ship
 - **Link**: https://www.imavs.org/papers/2025/7.pdf  
