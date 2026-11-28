@@ -16,6 +16,7 @@ A curated, research-oriented reading list for **unmanned aerial vehicle (UAV) la
 - [Scope](#scope)
 - [How to Use This List](#how-to-use-this-list)
 - [Core Papers](#core-papers)
+  - [WaveLander](#wavelander-a-generalizable-hierarchical-control-framework-for-uav-landing-on-wave-disturbed-platforms-via-reinforcement-learning)
   - [Distributed / Decentralized MPC](#distributed--decentralized-mpc-for-uavusv-landing)
   - [MPC for Harsh Winds & Open Waters](#mpc-for-harsh-winds--open-waters)
   - [Cooperative Tracking and Assisted Landing](#cooperative-tracking-and-assisted-landing)
@@ -53,6 +54,21 @@ Each paper entry is written to be *comparable*, not just a link.
 ---
 
 ## Core Papers
+
+### WaveLander: A Generalizable Hierarchical Control Framework for UAV Landing on Wave-Disturbed Platforms via Reinforcement Learning
+- **Link**: [arXiv:2607.01281](https://arxiv.org/abs/2607.01281)
+- **Authors / Venue / Year**: Chun-Kit Li, Iok Long Sit, Ming Fung Siu, Ka Yu Kui, Hin Wang Lin, Pengyu Wang, Ling Shi — **ICARCV 2026** (accepted for oral presentation)
+- **Project**: [WaveLander GitHub repository](https://github.com/JackyLi-HKUST/WaveLander) (code release planned)
+- **Setting**: autonomous landing on a marine platform subject to wave-induced heave, roll, and pitch.
+- **Sensing / State**: relative height and vertical velocity, plus deck tilt and tilt rate. The deployment stack uses an AprilTag for relative pose.
+- **Method**: a learned policy commands vertical velocity, while a conventional flight controller handles stabilization and lateral tracking.
+- **Assumptions**: usable platform-relative state estimates and a flight controller that tracks velocity references.
+- **Validation**: randomized MuJoCo trials, Isaac Sim software-in-the-loop transfer, and a representative real-world deployment test.
+- **Key idea (1-liner)**: Learn when to descend, hold, or retreat while delegating stabilization to the flight controller.
+- **Notes**: Simulation compares touchdown timing against fixed descent. Field evidence comes from one representative test.
+- **Tags**: `RL`, `hierarchical-control`, `touchdown-timing`, `waves`, `AprilTag`, `SITL`
+
+---
 
 ### Distributed / Decentralized MPC for UAV–USV Landing
 
@@ -147,19 +163,6 @@ Each paper entry is written to be *comparable*, not just a link.
 ### Reinforcement Learning (RL) for UAV–USV / Moving-Deck Landing
 
 > This section includes **direct ship/USV landing RL** *and* a few **high-quality moving-platform RL baselines** that are commonly reused for deck-landing research.
-
-#### WaveLander: A Generalizable Hierarchical Control Framework for UAV Landing on Wave-Disturbed Platforms via Reinforcement Learning
-- **Link**: [arXiv:2607.01281](https://arxiv.org/abs/2607.01281)
-- **Authors / Venue / Year**: Chun-Kit Li, Iok Long Sit, Ming Fung Siu, Ka Yu Kui, Hin Wang Lin, Pengyu Wang, Ling Shi — **ICARCV 2026** (accepted for oral presentation)
-- **Project**: [WaveLander GitHub repository](https://github.com/JackyLi-HKUST/WaveLander) (code release planned)
-- **Setting**: autonomous landing on a marine platform subject to wave-induced heave, roll, and pitch.
-- **Sensing / State**: relative height and vertical velocity, plus deck tilt and tilt rate. The deployment stack uses an AprilTag for relative pose.
-- **Method**: a learned policy commands vertical velocity, while a conventional flight controller handles stabilization and lateral tracking.
-- **Assumptions**: usable platform-relative state estimates and a flight controller that tracks velocity references.
-- **Validation**: randomized MuJoCo trials, Isaac Sim software-in-the-loop transfer, and a representative real-world deployment test.
-- **Key idea (1-liner)**: Learn when to descend, hold, or retreat while delegating stabilization to the flight controller.
-- **Notes**: Simulation compares touchdown timing against fixed descent. Field evidence comes from one representative test.
-- **Tags**: `RL`, `hierarchical-control`, `touchdown-timing`, `waves`, `AprilTag`, `SITL`
 
 #### Robust Reinforcement Learning Algorithm for Vision-based Ship Landing of UAVs
 - **Link**: https://arxiv.org/abs/2209.08381  
